@@ -2,14 +2,14 @@
 # shellcheck disable=all
 #
 # beddu.sh - A lightweight bash framework for interactive scripts and pretty output
-# Version: v1.3.1
+# Version: v1.3.2
 #
 # Copyright © 2026 Manuele Sarfatti
 # Licensed under the MIT license
 # See https://github.com/mjsarfatti/beddu
 
 # Do not load beddu two times
-[[ $BEDDU_LOADED ]] && return
+[[ ${BEDDU_LOADED-} ]] && return
 readonly BEDDU_LOADED=true
 
 readonly _q='?'
@@ -67,7 +67,7 @@ _beddu_set_traps() {
     trap '_beddu_on_signal TERM' TERM
 }
 _beddu_on_signal() {
-    local signal="$1" status="$2"
+    local signal="$1" status="${2-}"
     local saved="_beddu_trap_${signal}"
     if [[ "$signal" == EXIT ]]; then
         if declare -F spinning >/dev/null && spinning; then
@@ -97,7 +97,7 @@ pen() {
     local args=("${@:1:$#-1}") 
     local format_code=""
     local reset_code="\033[0m"
-    for arg in "${args[@]}"; do
+    for arg in ${args[@]+"${args[@]}"}; do
         arg=${arg,,} 
         case "$arg" in
         -n) new_line="" ;;
@@ -125,7 +125,7 @@ pen() {
 }
 
 run() {
-    local outvar_name errvar_name
+    local outvar_name="" errvar_name=""
     local -n outvar errvar # Declare namerefs (will be assigned below if needed)
     local cmd
     while [[ $# -gt 0 ]]; do
@@ -213,7 +213,7 @@ spop() {
     local old_settings=$- 
     set +e # Don't immediately exit on error
     local keep_cursor_hidden=false
-    [[ "$1" == "--keep-cursor-hidden" ]] && keep_cursor_hidden=true
+    [[ "${1-}" == "--keep-cursor-hidden" ]] && keep_cursor_hidden=true
     if spinning; then
         kill -USR1 "${_spinner_pid}" 2>/dev/null
         sleep "$_frame_duration"
