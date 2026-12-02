@@ -8,23 +8,24 @@ Beddu is a small Bash library for interactive scripts with formatted output. Use
 
 ## Commands
 
-- `make build` — clean and rebuild `dist/beddu.sh` from `src/`.
-- `make` — rebuild only if a source file changed.
-- `make test` — build, then run `test/run.sh` against `dist/beddu.sh`.
-- `make demo` — build, then run `demo/demo.sh` (interactive; it downloads a 12 MB file).
-- `make release-patch|release-minor|release-major` — bump the version, build, commit, tag, push, and create a GitHub release with `gh`. Use only on `main` with a clean tree. The recipe uses `sed -i ''`, so it works on macOS (BSD sed) only.
+The build tool is [`just`](https://github.com/casey/just). Run `just` to list the recipes.
+
+- `just build` — clean and rebuild `dist/beddu.sh` from `src/`.
+- `just test` — build, then run `test/run.sh` against `dist/beddu.sh`.
+- `just demo` — build, then run `demo/demo.sh` (interactive; it downloads a 12 MB file).
+- `just release patch|minor|major` — bump the version, build, commit, tag, push, and create a GitHub release with `gh`. Use only on `main` with a clean tree.
 
 There is no lint target. Run `shellcheck src/**/*.sh` to lint, if it is installed.
 
-CI (`.github/workflows/test.yml`) runs `make test` on Ubuntu, on macOS, and with bash 4.3 in a container, for each pull request and for each push to `main`.
+CI (`.github/workflows/test.yml`) runs `just test` on Ubuntu, on macOS, and with bash 4.3 in a container, for each pull request and for each push to `main`.
 
 ## Tests
 
 - Add one or more tests for each new feature and for each bug fix.
 - Put the tests in `test/run.sh`. Each test is a function. The name of the function starts with `test_`.
 - Each test runs beddu in a new shell through the `run` helper. `run` sets `$out` and `$status`. Use the `expect_*` helpers to check them.
-- Run the tests with `make test`. To use a different bash, set `BASH_BIN`.
-- beddu needs bash 4.3 or later. Do not use features of later versions. CI tests bash 4.3. On macOS, `/bin/bash` is bash 3.2, so use `make test BASH_BIN=$(brew --prefix)/bin/bash`.
+- Run the tests with `just test`. To use a different bash, set `BASH_BIN`.
+- beddu needs bash 4.3 or later. Do not use features of later versions. CI tests bash 4.3. On macOS, `/bin/bash` is bash 3.2, so use `BASH_BIN=$(brew --prefix)/bin/bash just test`.
 
 ## Workflow
 
@@ -34,7 +35,7 @@ CI (`.github/workflows/test.yml`) runs `make test` on Ubuntu, on macOS, and with
    - Do not use generated or random names.
 2. Open a pull request to `main`. CI runs the tests on the pull request.
 3. Merge the pull request when CI passes. Use a squash merge.
-4. To release, run `make release-patch`, `make release-minor`, or `make release-major` on `main`. This step builds `dist/beddu.sh`, makes the release commit and the tag, pushes them, and creates the GitHub release. Do not make the release commit manually.
+4. To release, run `just release patch`, `just release minor`, or `just release major` on `main`. This step builds `dist/beddu.sh`, makes the release commit and the tag, pushes them, and creates the GitHub release. Do not make the release commit manually.
 
 The squash commit title is the pull request title. It must follow Conventional Commits (`feat:`, `fix:`, `refactor:`, `perf:`, ...). The release notes come from these titles: `feat` goes to "Added", `fix` to "Fixed", `refactor` and `perf` to "Changed". All other types (`docs`, `test`, `build`, `chore`, ...) go to "Misc". Mark a breaking change with `!` after the type (`feat!:`) or with a `BREAKING CHANGE: <text>` line in the commit body. A breaking change goes to "Breaking changes" only. Write `Fixes #N` in the commit body to link a solved issue. Write `Refs #N` to link a related issue.
 
@@ -46,9 +47,9 @@ Do not use a long-lived integration branch. If a change needs another change tha
 
 - `src/` contains one function (or one group of helpers) per file. The numeric prefix of each directory sets the concatenation order: `00.utils` → `01.core` → `02.ui` → `03.prompt`. Inside a directory, the order is alphabetical.
 - Each source file can run on its own. It has a load guard (`[[ $BEDDU_X_LOADED ]] && return` + `readonly BEDDU_X_LOADED=true`) and it sources its dependencies with `SCRIPT_DIR=... ; source "$SCRIPT_DIR/..."`.
-- The `$(OUTPUT)` rule in the `Makefile` concatenates the files into `dist/beddu.sh`. It removes these lines: full-line comments, `source ...`, `SCRIPT_DIR=...`, and the load guards. It also removes trailing `# words` comments that contain only letters, digits, and spaces. Thus, a dependency must come from an earlier directory (or an earlier file in the same directory) to exist in the built file. Keep `source`, `SCRIPT_DIR=`, and guard lines in these exact forms, or the build will not remove them.
+- The `build` recipe in the `Justfile` concatenates the files into `dist/beddu.sh`. It removes these lines: full-line comments, `source ...`, `SCRIPT_DIR=...`, and the load guards. It also removes trailing `# words` comments that contain only letters, digits, and spaces. Thus, a dependency must come from an earlier directory (or an earlier file in the same directory) to exist in the built file. Keep `source`, `SCRIPT_DIR=`, and guard lines in these exact forms, or the build will not remove them.
 - The build adds a `BEDDU_LOADED` guard at the top of `dist/beddu.sh`. If a script sources the file two times, the second `source` does nothing.
-- `dist/beddu.sh` is committed, but only the release step updates it. `make build` and `make test` rebuild it locally. Do not commit these changes. Between releases, `dist/beddu.sh` on `main` stays at the last release. Users download it from a release tag.
+- `dist/beddu.sh` is committed, but only the release step updates it. `just build` and `just test` rebuild it locally. Do not commit these changes. Between releases, `dist/beddu.sh` on `main` stays at the last release. Users download it from a release tag.
 - The release step writes the version into the header of `dist/beddu.sh` and into the version strings in `README.md`.
 
 ### Runtime conventions

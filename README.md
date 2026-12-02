@@ -44,11 +44,11 @@ pen bold blue "Hello, world!"
 
 ## Demo
 
-To see it in action, clone the repository, then run `make demo`. This will run the same interactive demo that you can see in the video above (please note that a 12MB wikimedia.org random file will be downloaded during the demo to showcase the functionality - a prompt will let you delete it at the end):
+To see it in action, clone the repository, then run `just demo` (you need [`just`](https://github.com/casey/just)). This will run the same interactive demo that you can see in the video above (please note that a 12MB wikimedia.org random file will be downloaded during the demo to showcase the functionality - a prompt will let you delete it at the end):
 
 ```bash
 $ git clone https://github.com/mjsarfatti/beddu.git
-$ make demo
+$ just demo
 ```
 
 ## Examples

@@ -219,7 +219,7 @@ test_int_after_choose_shows_cursor_and_stops_script() {
 # Runner
 
 if [[ ! -f "$BEDDU" ]]; then
-    echo "File not found: $BEDDU (run \"make build\" first)" >&2
+    echo "File not found: $BEDDU (run \"just build\" first)" >&2
     exit 1
 fi
 
