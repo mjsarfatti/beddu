@@ -21,7 +21,8 @@ jobs:
       # beddu needs bash 4.3 or later. /bin/bash on macOS is bash 3.2.
       - if: runner.os == 'macOS'
         run: brew install bash
-      - run: make test
+      - uses: extractions/setup-just@v4
+      - run: just test
 
   # beddu uses namerefs (local -n), which need bash 4.3. Test this version.
   bash-4:
@@ -34,6 +35,6 @@ jobs:
           fetch-depth: 0
       - run: >-
           docker run --rm -v "$PWD:/beddu" -w /beddu bash:4.3 sh -c
-          'apk add --no-cache make git procps >/dev/null
+          'apk add --no-cache just git procps >/dev/null
           && git config --global --add safe.directory /beddu
-          && make test'
+          && just test'
