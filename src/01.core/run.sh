@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # run.sh - Execute commands with output/error capture
 
-[[ $BEDDU_RUN_LOADED ]] && return
+[[ ${BEDDU_RUN_LOADED-} ]] && return
 readonly BEDDU_RUN_LOADED=true
 
 # Execute a command with stdout and stderr capture capabilities
@@ -13,7 +13,7 @@ readonly BEDDU_RUN_LOADED=true
 #   run --out output --err error echo "Hello, world!"
 #   pen "You said: $output"
 run() {
-    local outvar_name errvar_name
+    local outvar_name="" errvar_name=""
     local -n outvar errvar # Declare namerefs (will be assigned below if needed)
     local cmd
 

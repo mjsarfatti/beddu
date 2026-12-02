@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # pen.sh - Print pretty text
 
-[[ $BEDDU_PEN_LOADED ]] && return
+[[ ${BEDDU_PEN_LOADED-} ]] && return
 readonly BEDDU_PEN_LOADED=true
 
 # Print text with ANSI color codes and text formatting
@@ -28,7 +28,8 @@ pen() {
     local format_code=""
     local reset_code="\033[0m"
 
-    for arg in "${args[@]}"; do
+    # bash 4.3 with set -u sees an empty "${args[@]}" as unbound
+    for arg in ${args[@]+"${args[@]}"}; do
         arg=${arg,,} # Convert to lowercase
         case "$arg" in
         -n) new_line="" ;;

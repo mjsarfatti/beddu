@@ -2,7 +2,7 @@
 # shellcheck disable=SC1091
 # seek.sh - Get free text input from the user
 
-[[ $BEDDU_SEEK_LOADED ]] && return
+[[ ${BEDDU_SEEK_LOADED-} ]] && return
 readonly BEDDU_SEEK_LOADED=true
 
 SCRIPT_DIR="$(dirname -- "${BASH_SOURCE[0]}")"

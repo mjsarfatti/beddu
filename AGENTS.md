@@ -46,7 +46,7 @@ Do not use a long-lived integration branch. If a change needs another change tha
 ### Source layout and build
 
 - `src/` contains one function (or one group of helpers) per file. The numeric prefix of each directory sets the concatenation order: `00.utils` → `01.core` → `02.ui` → `03.prompt`. Inside a directory, the order is alphabetical.
-- Each source file can run on its own. It has a load guard (`[[ $BEDDU_X_LOADED ]] && return` + `readonly BEDDU_X_LOADED=true`) and it sources its dependencies with `SCRIPT_DIR=... ; source "$SCRIPT_DIR/..."`.
+- Each source file can run on its own. It has a load guard (`[[ ${BEDDU_X_LOADED-} ]] && return` + `readonly BEDDU_X_LOADED=true`) and it sources its dependencies with `SCRIPT_DIR=... ; source "$SCRIPT_DIR/..."`.
 - The `build` recipe in the `Justfile` concatenates the files into `dist/beddu.sh`. It removes these lines: full-line comments, `source ...`, `SCRIPT_DIR=...`, and the load guards. It also removes trailing `# words` comments that contain only letters, digits, and spaces. Thus, a dependency must come from an earlier directory (or an earlier file in the same directory) to exist in the built file. Keep `source`, `SCRIPT_DIR=`, and guard lines in these exact forms, or the build will not remove them.
 - The build adds a `BEDDU_LOADED` guard at the top of `dist/beddu.sh`. If a script sources the file two times, the second `source` does nothing.
 - `dist/beddu.sh` is committed, but only the release step updates it. `just build` and `just test` rebuild it locally. Do not commit these changes. Between releases, `dist/beddu.sh` on `main` stays at the last release. Users download it from a release tag.

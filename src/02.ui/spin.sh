@@ -2,7 +2,7 @@
 # shellcheck disable=SC1091
 # spin.sh - Print a spinner with a message
 
-[[ $BEDDU_SPIN_LOADED ]] && return
+[[ ${BEDDU_SPIN_LOADED-} ]] && return
 readonly BEDDU_SPIN_LOADED=true
 
 SCRIPT_DIR="$(dirname -- "${BASH_SOURCE[0]}")"
@@ -73,7 +73,7 @@ spop() {
     set +e # Don't immediately exit on error
 
     local keep_cursor_hidden=false
-    [[ "$1" == "--keep-cursor-hidden" ]] && keep_cursor_hidden=true
+    [[ "${1-}" == "--keep-cursor-hidden" ]] && keep_cursor_hidden=true
 
     if spinning; then
         # Signal spinner to exit gracefully

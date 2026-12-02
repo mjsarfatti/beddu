@@ -2,7 +2,7 @@
 # shellcheck disable=SC1091
 # request.sh - Get required text input from the user
 
-[[ $BEDDU_REQUEST_LOADED ]] && return
+[[ ${BEDDU_REQUEST_LOADED-} ]] && return
 readonly BEDDU_REQUEST_LOADED=true
 
 SCRIPT_DIR="$(dirname -- "${BASH_SOURCE[0]}")"

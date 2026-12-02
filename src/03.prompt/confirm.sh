@@ -2,7 +2,7 @@
 # shellcheck disable=SC1091
 # confirm.sh - Read a yes/no confirmation from the user
 
-[[ $BEDDU_CONFIRM_LOADED ]] && return
+[[ ${BEDDU_CONFIRM_LOADED-} ]] && return
 readonly BEDDU_CONFIRM_LOADED=true
 
 SCRIPT_DIR="$(dirname -- "${BASH_SOURCE[0]}")"
