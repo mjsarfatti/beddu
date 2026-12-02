@@ -33,6 +33,7 @@ spin() {
     local message=("$@")
     local spinner="${_spinner:-⣷⣯⣟⡿⢿⣻⣽⣾}"
 
+    # If there is already a spinner running, stop it
     if spinning; then
         sleep "$_frame_duration"
         spop --keep-cursor-hidden
@@ -42,9 +43,12 @@ spin() {
     # traps are set in this shell
     hide_cursor
 
+    # Run the spinner in the background
     (
+        # Use a trap to catch USR1 signal for clean shutdown
         trap "exit 0" USR1
 
+        # Print the first frame of the spinner
         pen -n cyan "${spinner:0:1} "
         pen "${message[@]}"
 
@@ -65,21 +69,25 @@ spin() {
 
 # Stop the spinner
 spop() {
-    local old_settings=$-
-    set +e
+    local old_settings=$- # Save current settings
+    set +e # Don't immediately exit on error
 
     local keep_cursor_hidden=false
     [[ "${1-}" == "--keep-cursor-hidden" ]] && keep_cursor_hidden=true
 
     if spinning; then
+        # Signal spinner to exit gracefully
         kill -USR1 "${_spinner_pid}" 2>/dev/null
 
+        # Wait briefly for cleanup
         sleep "$_frame_duration"
 
+        # Ensure it's really gone
         if ps -p "${_spinner_pid}" >/dev/null 2>&1; then
             kill "${_spinner_pid}" 2>/dev/null
         fi
 
+        # Manually clean up display, unless asked not to do so
         if [[ "$keep_cursor_hidden" == false ]]; then
             show_cursor
         fi
@@ -87,6 +95,7 @@ spop() {
         _spinner_pid=""
     fi
     
+    # Restore errexit behavior
     if [[ $old_settings == *e* ]]; then set -e; else set +e; fi
 }
 
