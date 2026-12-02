@@ -2,7 +2,7 @@
 # shellcheck disable=SC1091
 # warn.sh - Print a warning message
 
-[[ $BEDDU_WARN_LOADED ]] && return
+[[ ${BEDDU_WARN_LOADED-} ]] && return
 readonly BEDDU_WARN_LOADED=true
 
 SCRIPT_DIR="$(dirname -- "${BASH_SOURCE[0]}")"

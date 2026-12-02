@@ -216,6 +216,52 @@ test_int_after_choose_shows_cursor_and_stops_script() {
     [[ "$out" == *"$SHOW_CURSOR" ]] || fail "expected output to end with the show cursor code"
 }
 
+# set -u
+
+test_source_with_set_u() {
+    run 'set -u; source "$B"; source "$B"; echo done'
+    expect_status 0
+    expect_out "done"
+}
+
+test_src_files_load_with_set_u() {
+    run 'set -u; for f in src/*/*.sh; do source "$f"; done; echo done'
+    expect_status 0
+    expect_out "done"
+}
+
+test_functions_work_with_set_u() {
+    run 'set -u; source "$B"
+        pen bold red "pen"
+        repen "repen"
+        check "check"
+        warn "warn"
+        throw "throw"
+        spin "spin"; spop
+        spin "spin"; spop --keep-cursor-hidden
+        spin "spin"; check "spin check"
+        spin "spin"; warn "spin warn"
+        spin "spin"; throw "spin throw"
+        run true
+        run --out o --err e echo "run"
+        seek s "Q" <<< "a"
+        request r "Q" <<< "a"
+        confirm "Q" <<< "y"
+        confirm --default-no "Q" <<< ""
+        choose c "Q" a b <<< ""
+        line; upclear; show_cursor; hide_cursor
+        echo "done $o $s $r $c"'
+    expect_out_not_contains "unbound"
+    expect_out_contains "done run a a a"
+}
+
+test_int_during_spin_stops_script_with_set_u() {
+    run 'set -u; source "$B"; spin "Working"; kill -INT $$; echo continued'
+    expect_status 130
+    expect_out_not_contains "unbound"
+    expect_out_not_contains "continued"
+}
+
 # Runner
 
 if [[ ! -f "$BEDDU" ]]; then

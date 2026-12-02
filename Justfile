@@ -35,11 +35,11 @@ build: clean
         echo '# See https://github.com/mjsarfatti/beddu'
         echo ''
         echo '# Do not load beddu two times'
-        echo '[[ $BEDDU_LOADED ]] && return'
+        echo '[[ ${BEDDU_LOADED-} ]] && return'
         echo 'readonly BEDDU_LOADED=true'
         for file in src/*/*.sh; do
             echo ''
-            grep -v '^\s*#\|^source \|^SCRIPT_DIR=\|^readonly BEDDU_.*_LOADED\|^\[\[ \$BEDDU_.*_LOADED \]\]' "$file" |
+            grep -v '^\s*#\|^source \|^SCRIPT_DIR=\|^readonly BEDDU_.*_LOADED\|^\[\[ \${BEDDU_.*_LOADED-} \]\]' "$file" |
                 sed '/^[[:space:]]*$/d' |
                 sed 's/#[a-zA-Z0-9 ]*$//'
         done

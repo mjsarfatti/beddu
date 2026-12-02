@@ -2,7 +2,7 @@
 # shellcheck disable=SC1091
 # throw.sh - Print an throw message
 
-[[ $BEDDU_THROW_LOADED ]] && return
+[[ ${BEDDU_THROW_LOADED-} ]] && return
 readonly BEDDU_THROW_LOADED=true
 
 SCRIPT_DIR="$(dirname -- "${BASH_SOURCE[0]}")"

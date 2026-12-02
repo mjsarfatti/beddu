@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # movements.sh - Cursor helper functions
 
-[[ $BEDDU_MOVEMENTS_LOADED ]] && return
+[[ ${BEDDU_MOVEMENTS_LOADED-} ]] && return
 readonly BEDDU_MOVEMENTS_LOADED=true
 
 # Move cursor up one line
@@ -76,7 +76,7 @@ _beddu_set_traps() {
 # the spinner and show the cursor. Each exit runs the EXIT trap, also an
 # exit on INT or TERM, so the clean-up is only necessary there.
 _beddu_on_signal() {
-    local signal="$1" status="$2"
+    local signal="$1" status="${2-}"
     local saved="_beddu_trap_${signal}"
 
     if [[ "$signal" == EXIT ]]; then

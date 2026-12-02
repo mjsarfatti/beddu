@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # @private
 
-[[ $BEDDU_SYMBOLS_LOADED ]] && return
+[[ ${BEDDU_SYMBOLS_LOADED-} ]] && return
 readonly BEDDU_SYMBOLS_LOADED=true
 
 readonly _q='?'

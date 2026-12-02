@@ -2,7 +2,7 @@
 # shellcheck disable=SC1091
 # repen.sh - Overwrite the previous line with new text
 
-[[ $BEDDU_REPEN_LOADED ]] && return
+[[ ${BEDDU_REPEN_LOADED-} ]] && return
 readonly BEDDU_REPEN_LOADED=true
 
 SCRIPT_DIR="$(dirname -- "${BASH_SOURCE[0]}")"

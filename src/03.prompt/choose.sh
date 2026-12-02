@@ -2,7 +2,7 @@
 # shellcheck disable=SC1091
 # choose.sh - Choose from a menu of options
 
-[[ $BEDDU_CHOOSE_LOADED ]] && return
+[[ ${BEDDU_CHOOSE_LOADED-} ]] && return
 readonly BEDDU_CHOOSE_LOADED=true
 
 SCRIPT_DIR="$(dirname -- "${BASH_SOURCE[0]}")"

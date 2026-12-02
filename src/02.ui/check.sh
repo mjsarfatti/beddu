@@ -2,7 +2,7 @@
 # shellcheck disable=SC1091
 # check.sh - Print a success message
 
-[[ $BEDDU_CHECK_LOADED ]] && return
+[[ ${BEDDU_CHECK_LOADED-} ]] && return
 readonly BEDDU_CHECK_LOADED=true
 
 SCRIPT_DIR="$(dirname -- "${BASH_SOURCE[0]}")"

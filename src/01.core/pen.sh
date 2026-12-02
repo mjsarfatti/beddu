@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # pen.sh - Print pretty text
 
-[[ $BEDDU_PEN_LOADED ]] && return
+[[ ${BEDDU_PEN_LOADED-} ]] && return
 readonly BEDDU_PEN_LOADED=true
 
 # Print text with ANSI color codes and text formatting
